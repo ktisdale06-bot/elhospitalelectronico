@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://consultas-ahora.onrender.com/sitemap.xml

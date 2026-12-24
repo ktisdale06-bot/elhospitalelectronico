@@ -1,392 +1,215 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO On-Page Profesional -->
-    <title>elhospitalelectronico | Guía de Mantenimiento de Computadoras</title>
-    <meta name="description" content="Portal informativo sobre diagnósticos técnicos, prevención de fallas hardware y optimización de computadoras en Floridablanca. Gestionado por PEREZ INGRID KATERINE SANTANA.">
-    <meta name="keywords" content="elhospitalelectronico, mantenimiento de computadoras, reparacion de pc floridablanca, diagnostico informatico, soporte tecnico pc, ingrid katerine santana">
-    <meta name="author" content="PEREZ INGRID KATERINE SANTANA">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://tu-dominio.com/index.html">
-    
-    <!-- Tipografía Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Variables CSS Tema Tech Clean */
-        :root {
-            --primary: #0f172a;
-            --accent: #0284c7;
-            --accent-light: #e0f2fe;
-            --bg-light: #f8fafc;
-            --card-bg: #ffffff;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --radius: 12px;
-            --transition: all 0.25s ease-in-out;
-        }
-
-        /* Reset Básico */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; color: var(--primary); }
-        a { text-decoration: none; color: inherit; }
-
-        /* Navigation Bar */
-        .header-nav {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .brand-logo {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .brand-logo span { color: var(--accent); }
-        .btn-main {
-            background-color: var(--accent);
-            color: #ffffff;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            display: inline-block;
-        }
-        .btn-main:hover { background-color: #0369a1; transform: translateY(-1px); }
-
-        /* Hero Section */
-        .hero-section {
-            padding: 4rem 5%;
-            background: radial-gradient(circle at top right, var(--accent-light), transparent 40%), var(--bg-light);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            min-height: 75vh;
-        }
-        .hero-title { font-size: clamp(2.2rem, 4vw, 3.5rem); line-height: 1.15; margin-bottom: 1.25rem; }
-        .hero-sub { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; font-weight: 400; }
-        .hero-image-box {
-            background: #ffffff;
-            padding: 1rem;
-            border-radius: var(--radius);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border);
-        }
-        .hero-image-box img { width: 100%; border-radius: 8px; height: auto; display: block; }
-
-        /* Secciones */
-        .section-padding { padding: 4.5rem 5%; }
-        .section-title { text-align: center; font-size: 2rem; margin-bottom: 0.75rem; }
-        .section-sub { text-align: center; color: var(--text-muted); max-width: 650px; margin: 0 auto 3rem; }
-
-        /* Beneficios */
-        .grid-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.75rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .card-item {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            transition: var(--transition);
-        }
-        .card-item:hover { border-color: var(--accent); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.04); }
-        .card-icon {
-            width: 48px;
-            height: 48px;
-            background: var(--accent-light);
-            color: var(--accent);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 1.25rem;
-        }
-
-        /* Propuesta de Valor */
-        .features-wrapper {
-            background: #ffffff;
-            border-radius: var(--radius);
-            padding: 3rem;
-            border: 1px solid var(--border);
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .features-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-        .features-list li { display: flex; gap: 12px; align-items: flex-start; }
-        .check-mark { color: var(--accent); font-weight: bold; }
-
-        /* Transparencia / Social Proof Informático */
-        .transparency-box {
-            background: var(--primary);
-            color: #ffffff;
-            padding: 3rem;
-            border-radius: var(--radius);
-            max-width: 900px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        .transparency-box h3 { color: #ffffff; font-size: 1.5rem; margin-bottom: 1rem; }
-        .transparency-box p { opacity: 0.85; font-size: 1rem; line-height: 1.7; }
-
-        /* Formulario y Contacto */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-        .info-card {
-            background: var(--accent-light);
-            padding: 2.5rem;
-            border-radius: var(--radius);
-            border: 1px solid rgba(2, 132, 199, 0.2);
-        }
-        .info-card h3 { margin-bottom: 1.25rem; }
-        .info-line { margin-bottom: 1rem; font-size: 0.95rem; }
-        .info-line strong { color: var(--primary); }
-
-        .form-card {
-            background: #ffffff;
-            padding: 2.5rem;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        }
-        .form-group { margin-bottom: 1.25rem; }
-        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; }
-        .form-control {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-family: inherit;
-        }
-        .form-control:focus { outline: 2px solid var(--accent); border-color: transparent; }
-        .alert-success {
-            display: none;
-            background: #dcfce7;
-            color: #15803d;
-            padding: 1rem;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            margin-top: 1rem;
-            text-align: center;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--primary);
-            color: #94a3b8;
-            padding: 3rem 5% 1.5rem;
-            font-size: 0.85rem;
-            border-top: 1px solid #1e293b;
-        }
-        .footer-nav { text-align: center; margin-bottom: 1.5rem; }
-        .footer-nav a { color: #f1f5f9; margin: 0 12px; text-decoration: underline; }
-        .footer-notice { max-width: 800px; margin: 0 auto; text-align: center; opacity: 0.6; line-height: 1.5; }
-
-        /* Responsive Design */
-        @media (max-width: 868px) {
-            .hero-section, .contact-grid { grid-template-columns: 1fr; }
-            .section-padding { padding: 3rem 5%; }
-            .features-wrapper { padding: 1.5rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como pagar el recibo de luz en Floridablanca</title>
+<meta name="description" content="Información para entender pagos de factura de luz y acuerdos de pago con Afinia. Consulta-ahora responde por WhatsApp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://consultas-ahora.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="consulta-ahora">
+<meta property="og:title" content="Como pagar el recibo de luz en Floridablanca">
+<meta property="og:description" content="Información para entender pagos de factura de luz y acuerdos de pago con Afinia. Consulta-ahora responde por WhatsApp.">
+<meta property="og:url" content="https://consultas-ahora.onrender.com/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1f4fc4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('con-js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://consultas-ahora.onrender.com/#negocio","name":"consulta-ahora","url":"https://consultas-ahora.onrender.com/","description":"Información para entender pagos de factura de luz y acuerdos de pago con Afinia. Consulta-ahora responde por WhatsApp.","telephone":"+573002675482","email":"k.tisdale06@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Cra. 14 #50-30","addressLocality":"Floridablanca","addressCountry":"CO"},"founder":{"@type":"Person","name":"PEREZ INGRID KATERINE SANTANA"}},{"@type":"WebSite","@id":"https://consultas-ahora.onrender.com/#sitio","url":"https://consultas-ahora.onrender.com/","name":"consulta-ahora","inLanguage":"es","publisher":{"@id":"https://consultas-ahora.onrender.com/#negocio"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Puedo pagar mi factura en esta página?","acceptedAnswer":{"@type":"Answer","text":"No. consulta-ahora es un sitio informativo. No recibe pagos de facturas ni recauda dinero."}},{"@type":"Question","name":"¿Cobran por escribir por WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"No venden ni cobran nada por la información o por enviar la consulta por WhatsApp."}},{"@type":"Question","name":"¿La consulta sirve para temas con Afinia?","acceptedAnswer":{"@type":"Answer","text":"Sí, la información publicada trata sobre facturas de luz y acuerdos de pago con Afinia, sin hablar en nombre de esa empresa."}},{"@type":"Question","name":"¿Me hacen el acuerdo de pago?","acceptedAnswer":{"@type":"Answer","text":"No. La página ofrece información para orientarte. No tramita acuerdos ni cobra pagos por la empresa de luz."}},{"@type":"Question","name":"¿A dónde llega el formulario?","acceptedAnswer":{"@type":"Answer","text":"El formulario llega por WhatsApp para que puedas continuar la conversación desde tu celular."}},{"@type":"Question","name":"¿Cuál es el horario de atención?","acceptedAnswer":{"@type":"Answer","text":"El horario informado es de lunes a domingo de 8:00 a.m. a 5:00 p.m."}},{"@type":"Question","name":"¿Dónde está ubicado consulta-ahora?","acceptedAnswer":{"@type":"Answer","text":"La ubicación registrada es Cra. 14 #50-30, Floridablanca, Colombia."}}]}]}</script>
+<style>
+@font-face{font-family:"IBM Plex Sans";src:url("fuentes/ibm-plex-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+:root{--marca:#1f4fc4;--sobre:#ffffff;--marca-h:#1b44a9;--enlace:#1f4fc4;--claro:#7794db;--tenue:#f0f4fb;--oscuro:#131f3b;--tinta:#181d29;--suave:#515a6c;--linea:#c9d1e0;--r:3px;--ft:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--fx:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--esp:clamp(3.75rem,8vw,7rem)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fx);font-size:1.0625rem;line-height:1.65;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--ft);font-weight:600;line-height:1.12;letter-spacing:-0.015em;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(2.3rem,4.97vw,3.77rem)}
+h2{font-size:clamp(1.75rem,3.13vw,2.48rem)}
+h3{font-size:1.2rem;line-height:1.3;letter-spacing:-.005em}
+p{text-wrap:pretty}
+a{color:var(--enlace);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--enlace);outline-offset:3px}
+.oscuro :focus-visible,.hero-foto :focus-visible,footer :focus-visible{outline-color:#fff}
+.ancho{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:1rem;top:1rem;background:#fff;padding:.75rem 1rem;z-index:50}
+.ic{width:1.5rem;height:1.5rem;flex:none}
+.sec{padding-block:var(--esp)}.tenue{background:var(--tenue)}
+.oscuro{background:var(--oscuro);color:#fff}.oscuro p{color:rgba(255,255,255,.78)}
+.suave{color:var(--suave)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.25rem;padding:.8rem 1.6rem;background:var(--marca);color:var(--sobre);border:1.5px solid var(--marca);border-radius:var(--r);font:600 1rem/1.25 var(--fx);text-decoration:none;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s}
+.btn:hover{background:var(--marca-h);border-color:var(--marca-h)}
+.btn .ic{width:1.2rem;height:1.2rem}
+.btn-linea{background:transparent;color:inherit;border-color:currentColor}.btn-linea:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.hero-foto .btn-linea:hover{background:#fff;border-color:#fff;color:var(--tinta)}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.aviso-indep{background:var(--tinta);color:#fff;font-size:.9rem;line-height:1.45;padding:.65rem 0;text-align:center}
+.cab{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linea)}
+.cab .ancho{display:flex;align-items:center;gap:1.5rem;min-height:4.5rem}
+.logo{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--ft);font-weight:600;font-size:1.2rem;line-height:1.15;color:var(--tinta);text-decoration:none;margin-right:auto}
+.logo svg{width:2rem;height:2rem;flex:none}
+.nav{display:flex;align-items:center;gap:1.6rem}
+.nav a:not(.btn){color:var(--tinta);text-decoration:none;font-size:.97rem;font-weight:500;white-space:nowrap}.nav a:not(.btn):hover{color:var(--enlace);text-decoration:underline}
+.nav .btn{min-height:2.75rem;padding:.5rem 1.15rem;font-size:.95rem;white-space:nowrap}
+.abrir{display:none;background:none;border:1px solid var(--linea);border-radius:var(--r);width:2.9rem;height:2.9rem;padding:0;align-items:center;justify-content:center;color:var(--tinta);cursor:pointer}
+@media(max-width:900px){.abrir{display:inline-flex}.con-js .nav{display:none}.con-js .nav.abierto{display:flex}.nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--linea);padding:.5rem 1.25rem 1.25rem}.nav a:not(.btn){padding:.85rem 0;border-bottom:1px solid var(--linea);font-size:1.05rem}.nav .btn{margin-top:1rem;min-height:3.1rem}html:not(.con-js) .nav{position:static}html:not(.con-js) .cab .ancho{flex-wrap:wrap}html:not(.con-js) .abrir{display:none}}
+.lead{font-size:clamp(1.1rem,1.5vw,1.25rem);line-height:1.6;max-width:36em}
+.datos-hero{display:flex;flex-wrap:wrap;gap:1rem 2.25rem;margin-top:2.25rem;padding-top:1.4rem;border-top:1px solid var(--linea);font-size:.97rem}
+.datos-hero li{display:flex;gap:.6rem;align-items:flex-start;max-width:19rem;line-height:1.45}.datos-hero .ic{width:1.25rem;height:1.25rem;color:var(--enlace);margin-top:.1rem}
+.hero-dividido{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);min-height:min(44rem,86vh)}
+.hero-dividido .txt{padding:clamp(3rem,6vw,5.5rem) clamp(1.5rem,5vw,4.5rem) clamp(3rem,6vw,5.5rem) max(1.25rem,calc((100vw - 1160px)/2));align-self:center}
+.hero-dividido .img{position:relative;min-height:20rem}.hero-dividido .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-dividido .lead{margin-top:1.4rem;color:var(--suave)}
+.hero-foto{position:relative;color:#fff;background:var(--oscuro);isolation:isolate;display:flex;align-items:flex-end;min-height:min(46rem,88vh)}
+.hero-foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,14,16,.86),rgba(12,14,16,.62) 55%,rgba(12,14,16,.3))}
+.hero-foto .txt{padding-block:clamp(7rem,14vw,11rem) clamp(2.5rem,5vw,4rem);max-width:47rem}.hero-foto .lead{margin-top:1.3rem;color:rgba(255,255,255,.9)}
+.hero-foto .datos-hero{border-color:rgba(255,255,255,.3)}.hero-foto .datos-hero .ic{color:#fff}
+.hero-apilado{padding-top:clamp(3rem,6vw,5.5rem)}
+.hero-apilado .rej{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,5rem);align-items:end}.hero-apilado .lead{color:var(--suave)}
+.hero-apilado .foto{margin-top:clamp(2.5rem,5vw,4rem)}.hero-apilado .foto img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r)}
+.hero-apilado .datos-hero{padding-bottom:1.5rem}
+.hero-bloque{background:var(--marca);color:var(--sobre)}
+.hero-bloque .rej{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(3rem,6vw,5.5rem)}.hero-bloque.sin-foto .rej{grid-template-columns:minmax(0,50rem)}
+.hero-bloque .lead{margin-top:1.3rem}.hero-bloque .btn:not(.btn-linea){background:var(--sobre);color:#1f4fc4;border-color:var(--sobre)}
+.hero-bloque .btn-linea:hover{background:var(--sobre);border-color:var(--sobre);color:#1f4fc4}
+.hero-bloque .datos-hero{border-color:currentColor}.hero-bloque .datos-hero .ic{color:inherit}.hero-bloque img{width:100%;aspect-ratio:4/5;max-height:34rem;object-fit:cover;border-radius:var(--r)}
+.hero-bloque :focus-visible{outline-color:var(--sobre)}
+.encabezado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1rem clamp(2rem,6vw,5rem);margin-bottom:clamp(2rem,4vw,3.5rem);align-items:end}.encabezado p{color:var(--suave)}
+.oscuro .encabezado p{color:rgba(255,255,255,.78)}
+.of-lista li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.4rem clamp(2rem,6vw,5rem);padding-block:1.5rem;border-top:1px solid var(--linea)}.of-lista li:last-child{border-bottom:1px solid var(--linea)}
+.of-lista h3{display:flex;gap:.8rem;align-items:center}.of-lista .ic,.of-rejilla .ic{color:var(--enlace)}
+.of-rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem clamp(2rem,6vw,5rem)}.of-rejilla li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3rem 1.1rem}.of-rejilla .ic{width:1.8rem;height:1.8rem;grid-row:span 2}
+.of-lista p,.of-rejilla p{color:var(--suave)}
+.alcance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(2.5rem,5vw,4rem);border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;background:#fff}.alcance.uno{grid-template-columns:1fr}
+.alcance>div{padding:clamp(1.5rem,3vw,2.25rem)}.alcance>div+div{border-left:1px solid var(--linea)}.alcance ul{margin-top:1rem;display:grid;gap:.7rem}.alcance li{display:flex;gap:.7rem;line-height:1.5}.alcance li .ic{width:1.2rem;height:1.2rem;margin-top:.17rem;color:var(--enlace)}.alcance .no .ic{color:var(--suave)}
+.be-foto{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center}.be-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}.be-foto.sin-foto{grid-template-columns:minmax(0,46rem)}
+.be-foto ul{margin-top:2rem;display:grid;gap:1.6rem}.be-foto li p,.be-col p{color:var(--suave);margin-top:.3rem}
+.be-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:2.25rem 2.5rem}.be-col li{border-top:2px solid var(--marca);padding-top:1.1rem}
+.be-osc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem clamp(2rem,6vw,5rem)}.be-osc li{padding-block:1.35rem;border-top:1px solid rgba(255,255,255,.22)}.be-osc li p{margin-top:.3rem}
+.pr-linea{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:2.25rem 1.75rem;counter-reset:p}.pr-linea li{counter-increment:p;border-top:1px solid var(--linea);padding-top:1.25rem}
+.pr-linea li::before,.pr-vert li::before{content:counter(p);font:600 1.9rem/1 var(--ft);color:var(--enlace);display:block;margin-bottom:.8rem}.pr-linea p,.pr-vert p{color:var(--suave);margin-top:.35rem}
+.dos{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem clamp(2rem,6vw,5rem);align-items:start}
+.pr-vert{counter-reset:p}.pr-vert li{counter-increment:p;display:grid;grid-template-columns:3.2rem minmax(0,1fr);padding-block:1.4rem;border-top:1px solid var(--linea)}.pr-vert li::before{margin:0}
+.prosa p+p{margin-top:1.1rem}.prosa p{max-width:40em}
+.precio{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:1.5rem 3rem;align-items:center;border:1.5px solid var(--marca);border-radius:var(--r);padding:clamp(1.6rem,4vw,3rem);background:#fff}.precio strong{display:block;font:600 clamp(1.25rem,2.2vw,1.65rem)/1.35 var(--ft);margin-block:.8rem .6rem}
+.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:2.5rem}.testi blockquote{border-left:2px solid var(--marca);padding-left:1.4rem;font-size:1.12rem}.testi cite{display:block;margin-top:.8rem;font-style:normal;font-size:.97rem;color:var(--suave)}
+.nos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,5rem);align-items:center}.nos.izquierda>.foto{order:-1}.nos.sin-foto{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.nos .foto img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--r)}.nos .prosa{margin-top:1.3rem}
+.ficha{margin-top:1.8rem;border-top:1px solid var(--linea);font-size:1rem}.ficha div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding-block:.7rem;border-bottom:1px solid var(--linea)}.ficha dt{color:var(--suave)}.ficha dd{overflow-wrap:anywhere}
+.faq details{border-top:1px solid var(--linea)}.faq details:last-child{border-bottom:1px solid var(--linea)}.faq summary{display:flex;justify-content:space-between;gap:1.5rem;padding-block:1.2rem;font-weight:600;font-size:1.08rem;line-height:1.4;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary .ic{color:var(--enlace);transition:transform .2s}.faq details[open] summary .ic{transform:rotate(45deg)}.faq details p{padding:0 2.5rem 1.5rem 0;color:var(--suave)}
+.contacto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2.5rem,6vw,5rem);align-items:start}.contacto .lead{margin-top:1rem;font-size:1.0625rem;color:var(--suave)}
+.vias{margin-top:2rem;display:grid;gap:1.15rem}.vias li{display:flex;gap:.9rem;line-height:1.5;overflow-wrap:anywhere}.vias .ic{color:var(--enlace);margin-top:.05rem}.vias span span{display:block;font-size:.93rem;color:var(--suave)}
+form{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:clamp(1.4rem,3.5vw,2.4rem);display:grid;gap:1.15rem}
+.campo label{display:block;font-weight:600;font-size:.98rem;margin-bottom:.4rem}.campo input,.campo textarea{width:100%;font:inherit;font-size:1rem;color:var(--tinta);background:#fff;border:1px solid #868c94;border-radius:min(var(--r),8px);padding:.8rem .9rem}.campo textarea{min-height:7rem;resize:vertical}
+.acepto{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7rem;font-size:.95rem;line-height:1.5}.acepto input{width:1.25rem;height:1.25rem;margin:.12rem 0 0;accent-color:var(--enlace)}
+.nota{font-size:.92rem;line-height:1.5;color:var(--suave)}.trampa{position:absolute;left:-9999px}
+footer{background:var(--oscuro);color:rgba(255,255,255,.8);font-size:.97rem;padding-block:clamp(3rem,6vw,4.5rem) 2rem}footer a{color:#fff}footer .rej{display:grid;grid-template-columns:1.5fr 1.2fr 1fr;gap:2.5rem}footer .t{color:#fff;font-family:var(--ft);font-weight:600;font-size:1.1rem;margin-bottom:.9rem}footer li+li{margin-top:.55rem}footer .pie{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.2);font-size:.92rem}footer li,footer p{overflow-wrap:anywhere}
+.legal{padding-block:clamp(2.5rem,6vw,5rem)}.legal .rej{display:grid;grid-template-columns:15rem minmax(0,44rem);gap:3rem clamp(2rem,6vw,5rem)}.legal .cuerpo{overflow-wrap:anywhere}.legal h1{font-size:clamp(2rem,4vw,2.9rem)}.legal .cuerpo h2{font-size:1.35rem;margin:2.5rem 0 .8rem;scroll-margin-top:6rem}.legal .cuerpo p,.legal .cuerpo ul{margin-top:.85rem}.legal .cuerpo li{list-style:disc;margin:.4rem 0 0 1.25rem}
+.legal .datos-caja{background:var(--tenue);border-left:4px solid var(--marca);border-radius:var(--r);padding:1rem 1.25rem;margin-top:1rem}
+.legal .datos-caja ul{margin-top:0}.legal .datos-caja li{list-style:none;margin:.35rem 0 0 0}.legal .datos-caja li:first-child{margin-top:0}
+.indice{position:sticky;top:6.5rem;align-self:start;font-size:.95rem}.indice li{border-top:1px solid var(--linea)}.indice a{display:block;padding:.55rem 0;color:var(--suave);text-decoration:none;line-height:1.4}.indice a:hover{color:var(--enlace);text-decoration:underline}
+.cookies{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--linea);box-shadow:0 -6px 24px rgba(0,0,0,.1);padding:1rem 0}.cookies .ancho{display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.cookies p{font-size:.95rem;flex:1 1 22rem}.cookies .btn{min-height:2.75rem;padding:.5rem 1.3rem}.cookies[hidden]{display:none}.cookies .b{display:flex;gap:.7rem}
+.fijo{display:none}
+@media(max-width:900px){.hero-dividido,.hero-apilado .rej,.hero-bloque .rej,.encabezado,.be-foto,.be-osc,.dos,.nos,.nos.sin-foto,.contacto,.legal .rej{grid-template-columns:minmax(0,1fr)}.hero-dividido{min-height:0}.hero-dividido .txt{padding-inline:1.25rem;padding-block:2.75rem}.hero-dividido .img{min-height:0;aspect-ratio:4/3}.be-foto img,.hero-bloque img{aspect-ratio:4/3}.hero-apilado .foto img{aspect-ratio:16/10}.nos.izquierda>.foto{order:0}.indice{position:static}footer .rej{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.of-lista li,.of-rejilla,.alcance,.precio,footer .rej{grid-template-columns:minmax(0,1fr)}.alcance>div+div{border-left:0;border-top:1px solid var(--linea)}.acciones .btn{width:100%}.ficha div{grid-template-columns:minmax(0,1fr);gap:.1rem}.logo{font-size:1.08rem}.datos-hero{flex-direction:column;gap:.8rem}.fijo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--linea);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom))}.fijo .btn{min-height:3rem;padding:.5rem}.con-fijo{padding-bottom:4.4rem}.con-fijo footer{padding-bottom:2.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-<body>
+<body class="con-fijo">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<div class="aviso-indep"><div class="ancho">Sitio independiente de PEREZ INGRID KATERINE SANTANA. No es una página de aire ni actúa en su nombre.</div></div>
+<header class="cab"><div class="ancho">
+<a class="logo" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#1f4fc4"/><text x="16" y="22.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">C</text></svg><span>consulta-ahora</span></a>
+<button class="abrir" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="nav" id="menu" aria-label="Principal">
+<a href="#oferta">Contenido</a>
+<a href="#como-funciona">Cómo funciona</a>
+<a href="#nosotros">Quiénes somos</a>
+<a href="#preguntas">Preguntas</a>
+<a class="btn" href="#contacto">Escribir</a>
+</nav>
+</div></header>
+<main id="contenido">
+<section class="hero-bloque sin-foto" id="inicio"><div class="ancho rej"><div><h1>Como pagar el recibo de luz: guía informativa</h1><p class="lead">Te explicamos como pagar el recibo de luz y qué revisar si buscas llegar a un acuerdo de pago con Afinia. La información aplica solo para Afinia y puedes escribir al WhatsApp 3002675482.</p><div class="acciones"><a class="btn" href="#contacto">Consultar por WhatsApp</a><a class="btn btn-linea" href="tel:+573002675482"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>3002675482</a></div><ul class="datos-hero"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Floridablanca, Colombia</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Lunes a domingo de 8:00 a.m. a 5:00 p.m.</span></li></ul></div></div></section>
+<section class="sec" id="oferta"><div class="ancho">
+<div class="encabezado"><h2>Información clara antes de pagar o pedir un acuerdo</h2><p>consulta-ahora publica orientación informativa para personas que necesitan entender el pago de su factura de luz o revisar opciones de acuerdo con Afinia.</p></div>
+<ul class="of-rejilla"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg><h3>Orientación sobre factura de luz</h3><p>Te ayudamos a entender qué revisar antes de pagar el recibo y cómo organizar tu consulta para no actuar a ciegas.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><h3>Información sobre acuerdos de pago</h3><p>Si tu caso tiene que ver con Afinia, te explicamos de forma general qué significa buscar un acuerdo de pago con la empresa de luz.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><h3>Consulta por WhatsApp</h3><p>El formulario envía tu mensaje por WhatsApp para que puedas escribir desde el celular y recibir respuesta dentro del horario informado.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"/></svg><h3>Contenido para usuarios residenciales</h3><p>La información está pensada para personas que tienen una factura de luz pendiente y quieren saber cómo orientarse antes de pagar o preguntar.</p></li></ul>
+<div class="alcance uno"><div class="si"><h3>Qué incluye</h3><ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Información sobre pago de facturas de luz</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Orientación sobre acuerdos de pago con Afinia</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Atención de consultas por WhatsApp</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Horario de lunes a domingo de 8:00 a.m. a 5:00 p.m.</span></li></ul></div></div>
+</div></section>
+<section class="sec" id="como-funciona"><div class="ancho dos"><h2>Ruta para enviar tu consulta sobre el recibo</h2><ol class="pr-vert"><li><div><h3>Lee la información básica</h3><p>Revisa los textos sobre como pagar el recibo de luz y sobre acuerdos de pago para ubicar mejor tu situación.</p></div></li>
+<li><div><h3>Escribe tu caso por WhatsApp</h3><p>Usa el formulario o el botón de contacto para enviar tu consulta. El mensaje llega por WhatsApp.</p></div></li>
+<li><div><h3>Indica si preguntas por factura o acuerdo</h3><p>Aclara si necesitas información para pagar una factura o si buscas entender un posible acuerdo de pago con Afinia.</p></div></li>
+<li><div><h3>Recibe una respuesta informativa</h3><p>La respuesta se da dentro del horario disponible y se limita a orientar con información, no a cobrar ni recaudar pagos.</p></div></li></ol></div></section>
+<section class="sec tenue"><div class="ancho"><div class="encabezado"><h2>Lo que puedes aclarar antes de mover tu dinero</h2></div><ul class="be-col"><li><h3>Evitas confundir información con cobros</h3><p>consulta-ahora no vende ni cobra nada. El sitio es informativo y no recibe pagos de facturas.</p></li>
+<li><h3>Tienes un canal simple para preguntar</h3><p>Tu mensaje llega por WhatsApp, así puedes explicar tu caso desde el celular sin llenar procesos largos en la página.</p></li>
+<li><h3>Puedes escribir cualquier día</h3><p>El horario informado es de lunes a domingo de 8:00 a.m. a 5:00 p.m., útil si revisas tu factura en fin de semana.</p></li>
+<li><h3>Distingues el pago del recibo y el acuerdo</h3><p>La información separa la idea de pagar una factura de la opción de buscar un acuerdo con la empresa de luz.</p></li></ul></div></section>
+<section class="sec"><div class="ancho dos"><h2>Como pagar el recibo de luz sin confundir el canal</h2><div class="prosa"><p>Antes de pagar una factura de luz conviene revisar si estás buscando solo hacer el pago del recibo o si necesitas preguntar por un acuerdo de pago. No es lo mismo pagar una factura vigente que intentar organizar una deuda pendiente con la empresa de luz.</p>
+<p>consulta-ahora ofrece información para entender esas diferencias y preparar mejor tu consulta. Si el caso está relacionado con Afinia, la orientación se enfoca en explicar de forma general cómo se aborda el tema de facturas y acuerdos de pago, sin actuar como canal de recaudo.</p>
+<p>El contacto se maneja por WhatsApp. Esto permite que expliques tu situación en pocas palabras y recibas una orientación informativa dentro del horario de atención: lunes a domingo de 8:00 a.m. a 5:00 p.m.</p></div></div></section>
+<section class="sec" id="nosotros"><div class="ancho nos sin-foto"><div><h2>Quién responde por consulta-ahora</h2><div class="prosa"><p>consulta-ahora es un sitio informativo a cargo de PEREZ INGRID KATERINE SANTANA, persona natural. La atención de consultas se realiza por WhatsApp.</p>
+<p>La ubicación registrada es Cra. 14 #50-30, Floridablanca, Colombia. El horario informado es de lunes a domingo de 8:00 a.m. a 5:00 p.m.</p></div></div><div><dl class="ficha"><div><dt>Responsable</dt><dd>PEREZ INGRID KATERINE SANTANA</dd></div><div><dt>Dirección</dt><dd>Cra. 14 #50-30, Floridablanca, Colombia</dd></div></dl></div></div></section>
+<section class="sec tenue" id="preguntas"><div class="ancho dos"><h2>Preguntas frecuentes</h2><div class="faq"><details><summary>¿Puedo pagar mi factura en esta página?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. consulta-ahora es un sitio informativo. No recibe pagos de facturas ni recauda dinero.</p></details>
+<details><summary>¿Cobran por escribir por WhatsApp?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>No venden ni cobran nada por la información o por enviar la consulta por WhatsApp.</p></details>
+<details><summary>¿La consulta sirve para temas con Afinia?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sí, la información publicada trata sobre facturas de luz y acuerdos de pago con Afinia, sin hablar en nombre de esa empresa.</p></details>
+<details><summary>¿Me hacen el acuerdo de pago?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. La página ofrece información para orientarte. No tramita acuerdos ni cobra pagos por la empresa de luz.</p></details>
+<details><summary>¿A dónde llega el formulario?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>El formulario llega por WhatsApp para que puedas continuar la conversación desde tu celular.</p></details>
+<details><summary>¿Cuál es el horario de atención?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>El horario informado es de lunes a domingo de 8:00 a.m. a 5:00 p.m.</p></details>
+<details><summary>¿Dónde está ubicado consulta-ahora?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>La ubicación registrada es Cra. 14 #50-30, Floridablanca, Colombia.</p></details></div></div></section>
+<section class="sec" id="contacto"><div class="ancho contacto">
+<div><h2>Envía la consulta desde el formulario</h2><p class="lead">Después de enviar el formulario, tu mensaje llega por WhatsApp. Indica si necesitas información sobre pago de factura o sobre acuerdo de pago con la empresa de luz.</p>
+<ul class="vias"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><span>Teléfono</span><a href="tel:+573002675482">3002675482</a></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><span>Correo</span><a href="mailto:k.tisdale06@gmail.com">k.tisdale06@gmail.com</a></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><span>Dirección</span>Cra. 14 #50-30, Floridablanca, Colombia</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span><span>Horario</span>Lunes a domingo de 8:00 a.m. a 5:00 p.m.</span></li></ul></div>
+<form id="formulario">
+<div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required></div>
+<div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" required></div>
+<div class="campo"><label for="correo">Correo (opcional)</label><input id="correo" name="correo" type="email" autocomplete="email" maxlength="120"></div>
+<div class="campo"><label for="mensaje">¿Qué necesitas?</label><textarea id="mensaje" name="mensaje" maxlength="2000" required></textarea></div>
 
-    <!-- Navegación -->
-    <header class="header-nav">
-        <div class="brand-logo">elhospitalelectronico <span>.</span></div>
-        <a href="#contacto" class="btn-main">Consulta disponibilidad de revisión para tu equipo</a>
-    </header>
+<label class="acepto"><input type="checkbox" name="acepto" value="si" required><span>Autorizo el tratamiento de mis datos para responder esta solicitud, según la <a href="politica-de-privacidad.html">política de privacidad</a>.</span></label>
+<button class="btn" type="submit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Enviar por WhatsApp</button>
+<p class="nota">Se abrirá WhatsApp con tu mensaje listo para enviar. Usamos tus datos solo para contactarte por esta solicitud. No pedimos contraseñas ni datos bancarios.</p>
+</form></div></section>
+</main>
+<footer><div class="ancho">
+<div class="rej">
+<div><p class="t">consulta-ahora</p><p>Responsable: PEREZ INGRID KATERINE SANTANA (persona natural)</p><p style="margin-top:.9rem">Sitio independiente de PEREZ INGRID KATERINE SANTANA. No es una página de aire ni actúa en su nombre. Las marcas mencionadas pertenecen a sus titulares.</p></div>
+<div><p class="t">Contacto</p><ul>
+<li><a href="tel:+573002675482">3002675482</a></li>
+<li><a href="mailto:k.tisdale06@gmail.com">k.tisdale06@gmail.com</a></li>
+<li>Cra. 14 #50-30, Floridablanca, Colombia</li>
+<li>Lunes a domingo de 8:00 a.m. a 5:00 p.m.</li></ul></div>
+<div><p class="t">Información legal</p><ul>
+<li><a href="politica-de-privacidad.html">Política de privacidad</a></li>
+<li><a href="terminos-y-condiciones.html">Términos y condiciones</a></li>
+<li><a href="politica-de-cookies.html">Política de cookies</a></li>
+</ul></div>
+</div>
+<p class="pie">© 2026 PEREZ INGRID KATERINE SANTANA. </p>
+</div></footer>
 
-    <!-- Hero -->
-    <section class="hero-section">
-        <div>
-            <h1 class="hero-title">Orientación Técnica para el Mantenimiento de tu Computadora</h1>
-            <p class="hero-sub">Accede a información técnica clara sobre prevención de fallas, diagnósticos térmicos y buenas prácticas de hardware para computadoras de escritorio y portátiles en Floridablanca.</p>
-            <a href="#contacto" class="btn-main">Consulta disponibilidad de revisión para tu equipo</a>
-        </div>
-        <div class="hero-image-box">
-            <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=800" alt="Mantenimiento e inspección de hardware informático">
-        </div>
-    </section>
-
-    <!-- Beneficios Informativos -->
-    <section class="section-padding">
-        <h2 class="section-title">Conceptos Clave de Mantenimiento</h2>
-        <p class="section-sub">Entender el funcionamiento interno de tu equipo extiende su vida útil y previene pérdidas imprevistas de información.</p>
-        
-        <div class="grid-cards">
-            <div class="card-item">
-                <div class="card-icon">01</div>
-                <h3>Control Térmico</h3>
-                <p>La acumulación de polvo en disipadores obstruye el flujo de aire, generando sobrecalentamiento y degradación progresiva de los procesadores.</p>
-            </div>
-            <div class="card-item">
-                <div class="card-icon">02</div>
-                <h3>Salud del Almacenamiento</h3>
-                <p>Monitorear los valores de unidades SSD y discos duros permite detectar sectores defectuosos antes de que ocurra una falla crítica.</p>
-            </div>
-            <div class="card-item">
-                <div class="card-icon">03</div>
-                <h3>Optimización Lógica</h3>
-                <p>La limpieza de archivos temporales y la gestión de procesos en segundo plano mantienen la fluidez del sistema operativo.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Propuesta de Valor -->
-    <section class="section-padding" style="background-color: #ffffff;">
-        <div class="features-wrapper">
-            <h2 class="section-title" style="margin-bottom: 2rem;">¿Qué Guiamos en el Portal?</h2>
-            <ul class="features-list">
-                <li>
-                    <span class="check-mark">✓</span>
-                    <div>
-                        <strong>Mantenimiento Preventivo:</strong> Criterios sobre cuándo realizar cambio de pasta térmica y limpieza física interna.
-                    </div>
-                </li>
-                <li>
-                    <span class="check-mark">✓</span>
-                    <div>
-                        <strong>Diagnóstico de Errores:</strong> Interpretación de códigos de pantalla azul (BSOD) y pitidos de la placa madre.
-                    </div>
-                </li>
-                <li>
-                    <span class="check-mark">✓</span>
-                    <div>
-                        <strong>Actualización de Hardware:</strong> Asesoría sobre compatibilidad de memorias RAM y unidades de almacenamiento.
-                    </div>
-                </li>
-                <li>
-                    <span class="check-mark">✓</span>
-                    <div>
-                        <strong>Seguridad Operativa:</strong> Buenas prácticas sobre fuentes de poder, respaldos de información y protección eléctrica.
-                    </div>
-                </li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- Prueba Social / Declaración Honestidad -->
-    <section class="section-padding">
-        <div class="transparency-box">
-            <h3>Compromiso de Transparencia</h3>
-            <p>"En elhospitalelectronico nos enfocamos en brindar información técnica verificable. No prometemos reparaciones milagrosas ni aceleraciones irreales de equipos obsoletos. Cada arquitectura de computador tiene límites físicos definidos; nuestra labor es orientar al usuario para que tome decisiones fundamentadas respecto a su tecnología."</p>
-            <p style="margin-top: 1.5rem; font-weight: 600; font-size: 0.9rem; color: var(--accent-light);">— PEREZ INGRID KATERINE SANTANA, Gestión Informativa</p>
-        </div>
-    </section>
-
-    <!-- Formulario y Transparencia Empresarial -->
-    <section class="section-padding" id="contacto">
-        <div class="section-title">Canal de Consulta Informativa</div>
-        <p class="section-sub">Resuelve tus dudas sobre tipos de mantenimiento o consulta la disponibilidad para revisiones técnicas presenciales.</p>
-        
-        <div class="contact-grid">
-            <div class="info-card">
-                <h3>Datos de Transparencia</h3>
-                <div class="info-line"><strong>Nombre Titular:</strong> PEREZ INGRID KATERINE SANTANA</div>
-                <div class="info-line"><strong>Ubicación Física:</strong> Cra. 14 #50-30, Floridablanca, Colombia</div>
-                <div class="info-line"><strong>Teléfono Contacto:</strong> 3002675482</div>
-                <div class="info-line"><strong>Correo Electrónico:</strong> k.tisdale06@gmail.com</div>
-                <div class="info-line"><strong>Horario Atendido:</strong> Lunes a Domingo: 8:00am a 5:00pm</div>
-            </div>
-
-            <div class="form-card">
-                <form id="leadForm">
-                    <div class="form-group">
-                        <label for="nombre">Nombre Completo</label>
-                        <input type="text" id="nombre" class="form-control" required placeholder="Ej. Juan Pérez">
-                    </div>
-                    <div class="form-group">
-                        <label for="telefono">Número Telefónico</label>
-                        <input type="tel" id="telefono" class="form-control" required placeholder="Ej. 3001234567">
-                    </div>
-                    <div class="form-group">
-                        <label for="tipo_equipo">Tipo de Equipo</label>
-                        <select id="tipo_equipo" class="form-control" required>
-                            <option value="">Selecciona...</option>
-                            <option value="portatil">Computador Portátil (Laptop)</option>
-                            <option value="escritorio">Computador de Escritorio (PC)</option>
-                            <option value="otro">Otro Componente</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="mensaje">Detalle de la Consulta</label>
-                        <textarea id="mensaje" class="form-control" rows="3" required placeholder="Describe brevemente la falla o inquietud técnica..."></textarea>
-                    </div>
-                    <button type="submit" class="btn-main" style="width: 100%;">Solicitar Información Técnica</button>
-                    
-                    <div class="alert-success" id="alertSuccess">
-                        Consulta enviada correctamente. Se atenderá la solicitud dentro del horario establecido (8:00am a 5:00pm).
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-nav">
-            <a href="politica-de-privacidad.html">Política de Privacidad</a>
-            <a href="terminos-y-condiciones.html">Términos y Condiciones</a>
-        </div>
-        <p style="text-align: center; margin-bottom: 1rem;">&copy; 2026 elhospitalelectronico. Administrado por PEREZ INGRID KATERINE SANTANA.</p>
-        <p class="footer-notice">Exoneración Legal: El contenido expuesto en este portal tiene propósitos netamente educacionales e informativos sobre mantenimiento informático. No constituye garantía implícita de recuperación de datos ni reemplaza el diagnóstico presencial especializado. No se ofrecen suplementos, promesas financieras ni servicios restringidos.</p>
-    </footer>
-
-    <!-- JavaScript Integrado -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const form = document.getElementById('leadForm');
-            const alert = document.getElementById('alertSuccess');
-
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                alert.style.display = 'block';
-                form.reset();
-
-                setTimeout(() => {
-                    alert.style.display = 'none';
-                }, 5000);
-            });
-        });
-    </script>
+<div class="fijo"><a class="btn btn-linea" href="tel:+573002675482"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Llamar</a><a class="btn" href="#contacto">Escribir</a></div>
+<script>
+(function(){
+var b=document.querySelector('.abrir'),m=document.getElementById('menu');
+function cerrar(){m.classList.remove('abierto');b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',function(){b.setAttribute('aria-expanded',String(m.classList.toggle('abierto')))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))cerrar()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+var f=document.getElementById('formulario');
+f.addEventListener('submit',function(e){e.preventDefault();
+var v=function(n){return f.elements[n].value.trim()};
+var t=['Hola, escribo desde consultas-ahora.onrender.com.','Nombre: '+v('nombre'),'Teléfono: '+v('telefono')].concat(v('correo')?['Correo: '+v('correo')]:[],['Mensaje: '+v('mensaje')]).join('\n');
+window.open('https://wa.me/573002675482?text='+encodeURIComponent(t),'_blank','noopener')});
+})();
+</script>
 </body>
 </html>
